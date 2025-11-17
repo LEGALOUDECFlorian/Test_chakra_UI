@@ -5,12 +5,17 @@ import { mockEvents } from "@/data/mock-events"
 
 export default function HomePage() {
   return (
-    <>
+    <Box bg="background.primary" minH="100vh">
       <Navbar />
       
       <Container maxW="container.xl" py={10}>
         <Box mb={8}>
-          <Heading size="2xl" mb={3}>
+          <Heading 
+            size="2xl" 
+            mb={3}
+            bgGradient="linear(to-r, brand.500, secondary.500)"
+            bgClip="text"
+          >
             Découvrez les événements près de chez vous
           </Heading>
           <Text fontSize="lg" color="gray.600">
@@ -20,6 +25,6 @@ export default function HomePage() {
 
         <EventsList events={mockEvents} />
       </Container>
-    </>
+    </Box>
   )
 }

@@ -7,6 +7,7 @@ import { mockEvents } from "@/data/mock-events"
 import Navbar from "@/components/layout/Navbar"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { getCategoryColor } from "@/theme/index"
 
 interface EventDetailPageProps {
   params: Promise<{
@@ -24,14 +25,20 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
 
   const attendancePercentage = (event.attendees / event.maxAttendees) * 100
   const spotsLeft = event.maxAttendees - event.attendees
+  const bgColor = getCategoryColor(event.category)  
 
   return (
-    <>
+    <Box bg="background.primary" minH="100vh">
       <Navbar />
       
       <Container maxW="container.xl" py={8}>
         <Link href="/">
-          <Button variant="ghost" mb={6}>
+          <Button 
+            variant="ghost" 
+            mb={6}
+            color="brand.600"
+            _hover={{ bg: "brand.50" }}
+          >
             <FiArrowLeft />
             Retour aux événements
           </Button>
@@ -43,19 +50,37 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
             <Image
               src={event.imageUrl}
               alt={event.title}
-              borderRadius="lg"
+              borderRadius="xl"
               height="400px"
               width="100%"
               objectFit="cover"
               mb={6}
+              boxShadow="lg"
             />
 
-            <Flex gap={3} mb={4}>
-              <Badge colorScheme="brand" fontSize="md" px={3} py={1}>
+            <Flex gap={3} mb={4} flexWrap="wrap">
+              <Badge 
+                bg={bgColor}        
+                color="white"         
+                fontSize="md" 
+                px={4} 
+                py={2}
+                borderRadius="full"
+                fontWeight="semibold"  
+              >
                 {event.category}
               </Badge>
               {event.tags.map((tag) => (
-                <Badge key={tag} variant="outline" fontSize="sm" px={2} py={1}>
+                <Badge 
+                  key={tag} 
+                  variant="outline" 
+                  fontSize="sm" 
+                  px={3} 
+                  py={1}
+                  borderRadius="full"
+                  borderColor={bgColor}   
+                  color={bgColor}         
+                >
                   <Flex align="center" gap={1}>
                     <FiTag size={12} />
                     {tag}
@@ -64,7 +89,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
               ))}
             </Flex>
 
-            <Heading size="2xl" mb={4}>
+            <Heading size="2xl" mb={4} color="gray.800">
               {event.title}
             </Heading>
 
@@ -72,18 +97,30 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
               {event.description}
             </Text>
 
-            <Box bg="gray.50" p={6} borderRadius="lg" mb={6}>
-              <Heading size="md" mb={4}>
+            <Box 
+              bg="white" 
+              p={6} 
+              borderRadius="xl" 
+              mb={6}
+              borderWidth="1px"
+              borderColor="gray.200"
+              boxShadow="sm"
+            >
+              <Heading size="md" mb={4} color="gray.800">
                 Détails de l'événement
               </Heading>
 
               <Flex direction="column" gap={4}>
                 <Flex align="center" gap={3}>
-                  <Box bg="brand.100" p={2} borderRadius="md">
-                    <FiCalendar size={20} color="#0080ff" />
+                  <Box 
+                    bg={`${bgColor}20`}  
+                    p={3} 
+                    borderRadius="lg"
+                  >
+                    <FiCalendar size={20} color={bgColor} /> 
                   </Box>
                   <Box>
-                    <Text fontWeight="semibold">Date et heure</Text>
+                    <Text fontWeight="semibold" color="gray.800">Date et heure</Text>
                     <Text color="gray.600">
                       {format(event.date, "EEEE d MMMM yyyy 'à' HH:mm", { locale: fr })}
                     </Text>
@@ -91,27 +128,35 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                 </Flex>
 
                 <Flex align="center" gap={3}>
-                  <Box bg="brand.100" p={2} borderRadius="md">
-                    <FiMapPin size={20} color="#0080ff" />
+                  <Box 
+                    bg={`${bgColor}20`} 
+                    p={3} 
+                    borderRadius="lg"
+                  >
+                    <FiMapPin size={20} color={bgColor} /> 
                   </Box>
                   <Box>
-                    <Text fontWeight="semibold">Lieu</Text>
+                    <Text fontWeight="semibold" color="gray.800">Lieu</Text>
                     <Text color="gray.600">{event.location}</Text>
                   </Box>
                 </Flex>
 
                 <Flex align="center" gap={3}>
-                  <Box bg="brand.100" p={2} borderRadius="md">
-                    <FiUsers size={20} color="#0080ff" />
+                  <Box 
+                    bg={`${bgColor}20`} 
+                    p={3} 
+                    borderRadius="lg"
+                  >
+                    <FiUsers size={20} color={bgColor} />
                   </Box>
                   <Box flex={1}>
-                    <Text fontWeight="semibold">Participants</Text>
+                    <Text fontWeight="semibold" color="gray.800">Participants</Text>
                     <Text color="gray.600" mb={2}>
                       {event.attendees} / {event.maxAttendees} personnes inscrites
                     </Text>
                     <Box bg="gray.200" height="8px" borderRadius="full" overflow="hidden">
                       <Box
-                        bg="brand.500"
+                        bg={bgColor}  
                         height="100%"
                         width={`${attendancePercentage}%`}
                         transition="width 0.3s"
@@ -122,21 +167,33 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
               </Flex>
             </Box>
 
-            <Box bg="blue.50" p={6} borderRadius="lg" borderLeft="4px solid" borderColor="brand.500">
-              <Text fontSize="sm" color="gray.600" mb={2}>
+            <Box 
+              bg={`${bgColor}15`} 
+              p={6} 
+              borderRadius="xl" 
+              borderLeft="4px solid" 
+              borderColor={bgColor} 
+            >
+              <Text fontSize="sm" color="gray.600" mb={2} fontWeight="medium">
                 Organisé par
               </Text>
               <Flex align="center" gap={3}>
                 <Avatar.Root size="lg">
                   <Avatar.Image src={event.organizer.avatar} alt={event.organizer.name} />
-                  <Avatar.Fallback>{event.organizer.name.charAt(0)}</Avatar.Fallback>
+                  <Avatar.Fallback bg={bgColor} color="white"> 
+                    {event.organizer.name.charAt(0)}
+                  </Avatar.Fallback>
                 </Avatar.Root>
                 <Box>
-                  <Text fontWeight="bold" fontSize="lg">
+                  <Text fontWeight="bold" fontSize="lg" color="gray.800">
                     {event.organizer.name}
                   </Text>
                   <Link href={`/profile/${event.organizer.id}`}>
-                    <Text color="brand.600" fontSize="sm" _hover={{ textDecoration: "underline" }}>
+                    <Text 
+                      color={bgColor} 
+                      fontSize="sm" 
+                      _hover={{ textDecoration: "underline" }}
+                    >
                       Voir le profil
                     </Text>
                   </Link>
@@ -148,29 +205,51 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
           {/* Sidebar */}
           <GridItem>
             <Box position="sticky" top="20px">
-              <Box bg="white" p={6} borderRadius="lg" borderWidth="1px" mb={4}>
-                <Heading size="md" mb={4}>
+              <Box 
+                bg="white" 
+                p={6} 
+                borderRadius="xl" 
+                borderWidth="1px"
+                borderColor="gray.200"
+                boxShadow="md"
+                mb={4}
+              >
+                <Heading size="md" mb={4} color="gray.800">
                   Inscription
                 </Heading>
 
                 {spotsLeft > 0 ? (
                   <>
-                    <Text color="green.600" fontWeight="semibold" mb={2}>
+                    <Text color="green.600" fontWeight="bold" fontSize="lg" mb={2}> 
                       {spotsLeft} place{spotsLeft > 1 ? "s" : ""} restante{spotsLeft > 1 ? "s" : ""}
                     </Text>
                     <Text fontSize="sm" color="gray.600" mb={4}>
                       Réservez votre place dès maintenant
                     </Text>
-                    <Button colorScheme="brand" size="lg" width="100%" mb={2}>
+                    <Button 
+                      bg={bgColor}      
+                      color="white"    
+                      size="lg" 
+                      width="100%" 
+                      mb={2}
+                      fontWeight="bold"
+                      _hover={{ opacity: 0.8 }} 
+                    >
                       Participer à l'événement
                     </Button>
-                    <Button variant="outline" width="100%">
+                    <Button 
+                      variant="outline" 
+                      width="100%"
+                      borderColor={bgColor} 
+                      color={bgColor}       
+                      _hover={{ bg: `${bgColor}15` }} 
+                    >
                       Partager
                     </Button>
                   </>
                 ) : (
                   <>
-                    <Badge colorScheme="red" fontSize="md" px={3} py={1} mb={4}>
+                    <Badge bg="red.500" color="white" fontSize="md" px={3} py={1} mb={4} borderRadius="full"> 
                       Complet
                     </Badge>
                     <Text fontSize="sm" color="gray.600" mb={4}>
@@ -183,8 +262,14 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                 )}
               </Box>
 
-              <Box bg="gray.50" p={6} borderRadius="lg">
-                <Heading size="sm" mb={3}>
+              <Box 
+                bg={`${bgColor}15`}   
+                p={6} 
+                borderRadius="xl"
+                borderWidth="1px"
+                borderColor={`${bgColor}40`}  
+              >
+                <Heading size="sm" mb={3} color="gray.800">
                   Événements similaires
                 </Heading>
                 <Text fontSize="sm" color="gray.600">
@@ -195,6 +280,6 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
           </GridItem>
         </Grid>
       </Container>
-    </>
+    </Box>
   )
 }

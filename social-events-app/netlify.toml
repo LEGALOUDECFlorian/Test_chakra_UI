@@ -1,7 +1,6 @@
 [build]
-  base = "Test_chakra_UI/social-events-app"
   command = "npm run build"
-  publish = "Test_chakra_UI/social-events-app/.next"
+  publish = ".next"
 
 [[redirects]]
   from = "/*"

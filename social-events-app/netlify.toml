@@ -1,0 +1,8 @@
+[build]
+  command = "cd social-events-app && npm run build"
+  publish = "social-events-app/.next"
+
+[[redirects]]
+  from = "/*"
+  to = "/social-events-app/.next/standalone/:splat"
+  status = 200

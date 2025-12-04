@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: 'standalone',
+  // Supprimez output: 'standalone' pour Netlify
+  // Netlify gère Next.js différemment
 };
 
 export default nextConfig;

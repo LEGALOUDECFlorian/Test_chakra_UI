@@ -1,8 +1,9 @@
 [build]
-  command = "cd social-events-app && npm run build"
-  publish = "social-events-app/.next"
+  base = "Test_chakra_UI/social-events-app"
+  command = "npm run build"
+  publish = "Test_chakra_UI/social-events-app/.next"
 
 [[redirects]]
   from = "/*"
-  to = "/social-events-app/.next/standalone/:splat"
+  to = "/.next/standalone/:splat"
   status = 200
